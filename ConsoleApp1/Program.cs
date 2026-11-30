@@ -1,34 +1,48 @@
 ﻿using System.Numerics;
-using System.Runtime.InteropServices;
 using Raylib_cs;
 Raylib.InitWindow(800, 600, "Waa");
 Raylib.SetTargetFPS(60);
-List<Projectile> onFieldProjectile;
-List<Vector2> menupos=[new(300,200),new(300,250),];
-int gamemode=0; //determines game state. If 0 its on original menu, if 1 the game is on
+//List<Projectile> onFieldProjectile;
+List<Vector2> menupos=[new(300,200),new(300,290),];
+int gamemode=0; //determines game state. If 0 its on the start menu, if 1 the game is on
 Menu startmenu=new(); 
-Color whiteHalfTransparent = new(256, 256, 256, 128);
+Color whiteHalfTransparent = new(255, 255, 255, 80);
 int select=1;
 bool startSequence=true;
-Spaceship Left;
-Spaceship Right;
+Texture2D spaceship1=Raylib.LoadTexture("ship.png");
+Texture2D spaceship2=Raylib.LoadTexture("Droplet.png");
+Spaceship Left=new(KeyboardKey.LeftShift,KeyboardKey.W,KeyboardKey.A,KeyboardKey.D,new(100,500),new(50,10),spaceship1);
+Spaceship Right=new(KeyboardKey.RightShift,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(700,10),spaceship2);
 while (!Raylib.WindowShouldClose())
 {
+    Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.Black);
     if (gamemode == 0)
     {
-        startmenu.OptionBoxes(menupos,["Start","Exit"],20,whiteHalfTransparent);
-        select=Menu.Select(select,2,0,new Vector2(300,250),50,20);
+        startmenu.OptionBoxes(menupos,["Start","Exit"],40,whiteHalfTransparent);
+        select=startmenu.Select(select,2,0,new Vector2(300,110),90,80);
+        if (Raylib.IsKeyPressed(KeyboardKey.Space))
+        {
+            if (select == 1)
+            {
+                gamemode=1;
+            }
+            if (select == 2)
+            {
+                break;
+            }
+        }
     }
     if (gamemode == 1)
     {
         if (startSequence == true)
         {
-            Left=new(KeyboardKey.LeftShift,KeyboardKey.W,KeyboardKey.A,KeyboardKey.D,new(100,500),new(50,10));
-            Right=new(KeyboardKey.RightShift,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(700,10));
+            Left=new(KeyboardKey.LeftShift,KeyboardKey.W,KeyboardKey.A,KeyboardKey.D,new(100,500),new(50,10),spaceship1);
+            Right=new(KeyboardKey.RightShift,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(700,10),spaceship2);
             startSequence=false;
-        }
+        }  
         Left.check();
         Right.check();
     }
+    Raylib.EndDrawing();
 }

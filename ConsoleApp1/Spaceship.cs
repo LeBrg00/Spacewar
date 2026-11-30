@@ -8,12 +8,13 @@ class Spaceship:Object
     private new Vector2 barp;
     private int ammo;
     private int fuel;
-    private float direction;
+    private float direction=30;
     private KeyboardKey shoot;
     private KeyboardKey thrust;
     private KeyboardKey rotateleft;
     private KeyboardKey rotateright;
-    public Spaceship(KeyboardKey fire, KeyboardKey go, KeyboardKey rotleft, KeyboardKey rotright, Vector2 start, Vector2 barpos)
+    private Texture2D Spaceshiptexture;
+    public Spaceship(KeyboardKey fire, KeyboardKey go, KeyboardKey rotleft, KeyboardKey rotright, Vector2 start, Vector2 barpos, Texture2D texture)//sets the controls start position, texture and position of health bars 
     {
         shoot=fire;
         thrust=go;
@@ -23,6 +24,8 @@ class Spaceship:Object
         fuel=200;
         ammo=20;
         barp=barpos;
+        velocity=new(0,0);
+        Spaceshiptexture=texture;
     }
     public void check()
     {
@@ -33,24 +36,23 @@ class Spaceship:Object
         Show(barp);
         rotate();
     }
-    private void draw()
+    private void draw()//Draws the ship and its hitbox
     {
-        
-        //Raylib.DrawTexturePro();
+        Rectangle Hitbox= new Rectangle((int)position.X,(int)position.Y,16,9);
+        Raylib.DrawTextureEx(Spaceshiptexture,position,direction,2,Color.White);
     }
-    //private void Move()
-    //{
-    //    position=position+velocity;
-    //}
     private void accelarate()//Reminder använd sinus,cos,tangent för att konvertertera rotation till vector2
     {
         if (Raylib.IsKeyDown(thrust))
         {
+            if(fuel>0){
             fuel--;
-            float sin=(float)Math.Sin(direction);
-            float cos=(float)Math.Cos(direction);
-            Vector2 velocityAdd = new (cos,sin);
+            
+            float sin=(float)Math.Sin(direction+90);
+            float cos=(float)Math.Cos(direction+90);
+            Vector2 velocityAdd = new (cos/10,sin/10);
             velocity=velocity+velocityAdd;
+            }
         }
     }
     private void fire()
@@ -72,11 +74,11 @@ class Spaceship:Object
         }
         if (direction <= 0)
         {
-            direction=360;
+            direction=359;
         }
         if (direction >= 360)
         {
-            direction=0;
+            direction=1;
         }
     }
     private void Show(Vector2 barposition)

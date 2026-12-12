@@ -1,7 +1,4 @@
 using System.Numerics;
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography.X509Certificates;
 using Raylib_cs;
 class Spaceship:Object
 {
@@ -14,6 +11,7 @@ class Spaceship:Object
     private KeyboardKey rotateleft;
     private KeyboardKey rotateright;
     private Texture2D Spaceshiptexture;
+    List<Projectile> projectiles=[];
     public Spaceship(KeyboardKey fire, KeyboardKey go, KeyboardKey rotleft, KeyboardKey rotright, Vector2 start, Vector2 barpos, Texture2D texture)//sets the controls start position, texture and position of health bars 
     {
         shoot=fire;
@@ -21,7 +19,7 @@ class Spaceship:Object
         rotateleft=rotleft;
         rotateright=rotright;
         position=start;
-        fuel=200;
+        fuel=2000;
         ammo=20;
         barp=barpos;
         velocity=new(0,0);
@@ -35,6 +33,7 @@ class Spaceship:Object
         fire();
         Show(barp);
         rotate();
+        TouchEdge();
     }
     private void draw()//Draws the ship and its hitbox
     {
@@ -55,16 +54,29 @@ class Spaceship:Object
             float cos=(float)Math.Cos(radians2);
             Vector2 velocityAdd = new (-sin/10,cos/10);
             velocity=velocity+velocityAdd;
-            
-            //Raylib.DrawCircleV(velocityAdd*10+position,20,Color.White);
             }
         }
     }
     private void fire()
     {
-        if (Raylib.IsKeyPressed(shoot))
+        if (Raylib.IsKeyPressed(shoot)&&ammo>0)
         {
             ammo--;
+            double radians1 = direction * (Math.PI / 180.0);
+            double radians2 = direction * (Math.PI / 180.0);
+            float sin=(float)Math.Sin(radians1);
+            float cos=(float)Math.Cos(radians2);
+            Vector2 velocityAdd = new (-sin*5,cos*5);
+            Vector2 pvel=velocity+velocityAdd;
+            projectiles.Add(new Projectile(position,pvel));
+        }
+        for (int i = 0; i < projectiles.Count; i++)
+        {
+            projectiles[i].check();
+            if (projectiles[i].destroy() == true)
+            {
+                projectiles.RemoveAt(i);
+            }
         }
     }
     private void rotate()
@@ -76,14 +88,6 @@ class Spaceship:Object
         if (Raylib.IsKeyDown(rotateright))
         {
             direction=direction+2;
-        }
-        if (direction <= 0)
-        {
-            //direction=359;
-        }
-        if (direction >= 360)
-        {
-            //direction=1;
         }
     }
     private void Show(Vector2 barposition)

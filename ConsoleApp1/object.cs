@@ -7,4 +7,23 @@ class Object
     {
         position=position+velocity;
     }
+    protected void TouchEdge()
+    {
+        if (position.X <= -50)
+        {
+            position.X=840;
+        }
+        if (position.X >= 900)
+        {
+            position.X=-49;
+        }
+        if (position.Y <= -50)
+        {
+            position.Y=630;
+        }
+        if (position.Y >= 650)
+        {
+            position.Y=-20;
+        }
+    }
 }

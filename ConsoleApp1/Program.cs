@@ -12,7 +12,7 @@ bool startSequence=true;
 Texture2D spaceship1=Raylib.LoadTexture("ship.png");
 Texture2D spaceship2=Raylib.LoadTexture("Droplet.png");
 Spaceship Left=new(KeyboardKey.LeftShift,KeyboardKey.W,KeyboardKey.A,KeyboardKey.D,new(100,500),new(50,10),spaceship1);
-Spaceship Right=new(KeyboardKey.RightShift,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(650,10),spaceship2);
+Spaceship Right=new(KeyboardKey.RightControl,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(650,10),spaceship2);
 while (!Raylib.WindowShouldClose())
 {
     Raylib.BeginDrawing();
@@ -38,7 +38,7 @@ while (!Raylib.WindowShouldClose())
         if (startSequence == true)
         {
             Left=new(KeyboardKey.LeftShift,KeyboardKey.W,KeyboardKey.A,KeyboardKey.D,new(100,500),new(10,10),spaceship1);
-            Right=new(KeyboardKey.RightShift,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(650,10),spaceship2);
+            Right=new(KeyboardKey.RightControl,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(650,10),spaceship2);
             startSequence=false;
         }  
         Left.check();

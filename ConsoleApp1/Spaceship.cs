@@ -1,8 +1,10 @@
 using System.Numerics;
+using System.Security.AccessControl;
 using Raylib_cs;
 class Spaceship:Object
 {
     private new Vector2 barp;
+    private Rectangle Hitbox;
     private int ammo;
     private int fuel;
     private float direction=0;
@@ -25,24 +27,25 @@ class Spaceship:Object
         velocity=new(0,0);
         Spaceshiptexture=texture;
     }
-    public void check()
+    public Rectangle check(Rectangle right,Rectangle left)
     {
         Move();
         draw();
         accelarate();
-        fire();
+        fire(right,left);
         Show(barp);
         rotate();
         TouchEdge();
+        return Hitbox;
     }
     private void draw()//Draws the ship and its hitbox
     {
-        Rectangle Hitbox= new Rectangle((int)position.X,(int)position.Y,48,27);
+        Hitbox= new Rectangle((int)position.X,(int)position.Y,48,27);
         Rectangle source= new Rectangle(0,0,16,9);
         Vector2 origin = new ((float)Hitbox.Width/2, (float)Hitbox.Height/2 );
         Raylib.DrawTexturePro(Spaceshiptexture,source,Hitbox,origin,direction-90,Color.White);
     }
-    private void accelarate()//Reminder använd sinus,cos,tangent för att konvertertera rotation till vector2
+    private void accelarate()
     {
         if (Raylib.IsKeyDown(thrust))
         {
@@ -57,7 +60,7 @@ class Spaceship:Object
             }
         }
     }
-    private void fire()
+    private void fire(Rectangle right, Rectangle left)
     {
         if (Raylib.IsKeyPressed(shoot)&&ammo>0)
         {
@@ -72,7 +75,7 @@ class Spaceship:Object
         }
         for (int i = 0; i < projectiles.Count; i++)
         {
-            projectiles[i].check();
+            projectiles[i].check(right,left);
             if (projectiles[i].destroy() == true)
             {
                 projectiles.RemoveAt(i);
@@ -88,6 +91,13 @@ class Spaceship:Object
         if (Raylib.IsKeyDown(rotateright))
         {
             direction=direction+2;
+        }
+    }
+    public int overlap2()
+    {
+        for (int i = 0; i < projectiles.Count; i++)
+        {
+            projectiles,
         }
     }
     private void Show(Vector2 barposition)

@@ -13,6 +13,8 @@ Texture2D spaceship1=Raylib.LoadTexture("ship.png");
 Texture2D spaceship2=Raylib.LoadTexture("Droplet.png");
 Spaceship Left=new(KeyboardKey.LeftShift,KeyboardKey.W,KeyboardKey.A,KeyboardKey.D,new(100,500),new(50,10),spaceship1);
 Spaceship Right=new(KeyboardKey.RightControl,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(650,10),spaceship2);
+Rectangle Lefthitbox=new();
+Rectangle Righthitbox=new();
 while (!Raylib.WindowShouldClose())
 {
     Raylib.BeginDrawing();
@@ -41,8 +43,8 @@ while (!Raylib.WindowShouldClose())
             Right=new(KeyboardKey.RightControl,KeyboardKey.Up,KeyboardKey.Left,KeyboardKey.Right,new(700,100),new(650,10),spaceship2);
             startSequence=false;
         }  
-        Left.check();
-        Right.check();
+        Lefthitbox=Left.check(Righthitbox,Lefthitbox);
+        Righthitbox=Right.check(Righthitbox,Lefthitbox);
     }
     Raylib.EndDrawing();
 }

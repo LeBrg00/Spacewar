@@ -21,13 +21,13 @@ class Spaceship:Object
         rotateleft=rotleft;
         rotateright=rotright;
         position=start;
-        fuel=2000;
+        fuel=200;
         ammo=20;
         barp=barpos;
         velocity=new(0,0);
         Spaceshiptexture=texture;
     }
-    public Rectangle check(Rectangle right,Rectangle left)
+    public Vector2 check(Vector2 right,Vector2 left)
     {
         Move();
         draw();
@@ -36,9 +36,9 @@ class Spaceship:Object
         Show(barp);
         rotate();
         TouchEdge();
-        return Hitbox;
+        return position;
     }
-    private void draw()//Draws the ship and its hitbox
+    public void draw()//Draws the ship and its hitbox
     {
         Hitbox= new Rectangle((int)position.X,(int)position.Y,48,27);
         Rectangle source= new Rectangle(0,0,16,9);
@@ -60,7 +60,7 @@ class Spaceship:Object
             }
         }
     }
-    private void fire(Rectangle right, Rectangle left)
+    private void fire(Vector2 right, Vector2 left)
     {
         if (Raylib.IsKeyPressed(shoot)&&ammo>0)
         {
@@ -75,13 +75,14 @@ class Spaceship:Object
         }
         for (int i = 0; i < projectiles.Count; i++)
         {
-            projectiles[i].check(right,left);
+            projectiles[i].check();
             if (projectiles[i].destroy() == true)
             {
                 projectiles.RemoveAt(i);
             }
         }
     }
+    
     private void rotate()
     {
         if (Raylib.IsKeyDown(rotateleft))
@@ -93,12 +94,13 @@ class Spaceship:Object
             direction=direction+2;
         }
     }
-    public int overlap2()
+    public int overlap2(Vector2 r, Vector2 l)
     {
         for (int i = 0; i < projectiles.Count; i++)
         {
-            projectiles,
+            return projectiles[i].overlap(r,l);
         }
+        return 0;
     }
     private void Show(Vector2 barposition)
     {

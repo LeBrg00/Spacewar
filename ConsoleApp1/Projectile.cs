@@ -8,12 +8,11 @@ class Projectile:Object
         position=start;
         velocity=speed;
     }
-    public void check(Rectangle r, Rectangle l)
+    public void check()
     {
         Move();
         draw();
         TouchEdge();
-        overlap(r,l);
         timmer++;
     }
     private void draw()
@@ -28,16 +27,19 @@ class Projectile:Object
         }
         else return false;
     }
-    private int overlap(Rectangle right, Rectangle left)
+    public int overlap(Vector2 right, Vector2 left)
     {
-        if (Raylib.CheckCollisionPointRec(position, right))
+        if (timmer>10)
+        {
+        if (Raylib.CheckCollisionPointCircle(position, right,20))
         {
             return 1;
         }
-        if(Raylib.CheckCollisionPointRec(position, left))
+        if(Raylib.CheckCollisionPointCircle(position, left,20))
         {
             return 2;
         }
-        else return 0;
+        }
+        return 0;
     }
 }
